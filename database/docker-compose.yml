@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  mysql:
+    build: .
+    container_name: mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wordwall
+      MYSQL_USER: default
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./dados_mysql:/var/lib/mysql
+    networks:
+      - minha_rede
+
+networks:
+  minha_rede:
+    driver: bridge

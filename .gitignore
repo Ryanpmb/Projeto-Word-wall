@@ -1,0 +1,3 @@
+# Ignorar arquivos de socket do MySQL
+*.sock
+database/dados_mysql/
